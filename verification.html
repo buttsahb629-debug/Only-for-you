@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teacher Verification Portal</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#5b0000,#a10000);
+    color:white;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:650px;
+    background:rgba(0,0,0,0.35);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.icon{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.subtitle{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    margin-bottom:20px;
+    outline:none;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d4d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#scanner{
+    display:none;
+    margin-top:30px;
+    text-align:left;
+}
+
+.line{
+    margin:12px 0;
+    font-size:18px;
+}
+
+.progress{
+    width:100%;
+    height:25px;
+    background:#333;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:lime;
+    transition:1s;
+}
+
+#success{
+    display:none;
+    margin-top:20px;
+}
+
+#success p{
+    line-height:1.8;
+}
+
+#error{
+    display:none;
+    margin-top:25px;
+    color:#ffd6d6;
+}
+
+.message{
+    margin-top:25px;
+    line-height:1.9;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+
+<h1>🔐 Teacher Verification Portal</h1>
+
+<p class="subtitle">
+ ✨ This surprise is protected by Teacher Verification✨<br><br>
+She may forget many things , but never me . Guess who?
+</p>
+
+<input
+type="password"
+id="code"
+placeholder="Only Ma'am knows the magic word...">
+
+<button onclick="verify()">
+Verify Identity
+</button>
+
+<div id="scanner">
+
+<div class="line">🔍 Scanning Knowledge...</div>
+<div class="line">🤍 Checking Kindness...</div>
+<div class="line">☕ Checking Tea dependency ...</div>
+<div class="line">🌷 Checking Favorite Teacher Level ...</div>
+<div class="line">🎂 Checking Birthday Queen Status...</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+</div>
+
+<div id="success">
+
+<h2>✅ ACCESS GRANTED</h2>
+
+<br>
+
+<p>
+📚 Knowledge: 100% <br>
+🤍 Kindness: 100% <br>
+☕ Tea Dependency: 1000% <br>
+🌷 Favourite Teacher Level: Unlimited <br>
+🎂 Birthday Queen Status: Verified ✅
+</p>
+<a href="feelings.html"><button>Open Secret Feelings</button></a>
+
+
+</div>
+
+<div id="error">
+
+<h2>❌ ACCESS DENIED</h2>
+
+<br>
+
+<p>
+Magic word incorrect.
+<br><br>
+Teacher identity could not be verified.
+<br><br>
+This surprise is reserved exclusively for Ma'am.
+<br><br>
+Nice try though 😄
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function verify(){
+
+    let code = document.getElementById("code").value.trim();
+
+    let correctCode = "chai";
+
+    document.getElementById("error").style.display = "none";
+
+    if(code.toLowerCase() === correctCode){
+
+        document.getElementById("scanner").style.display = "block";
+
+        let width = 0;
+
+        let bar = document.getElementById("bar");
+
+        let interval = setInterval(function(){
+
+            width += 20;
+            bar.style.width = width + "%";
+
+            if(width >= 100){
+
+                clearInterval(interval);
+
+                document.getElementById("scanner").style.display = "none";
+                document.getElementById("success").style.display = "block";
+
+            }
+
+        },1000);
+
+    }
+    else{
+
+        document.getElementById("error").style.display = "block";
+
+    }
+
+}
+
+document.getElementById("code").addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+        verify();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

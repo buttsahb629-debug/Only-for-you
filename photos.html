@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+margin:0;
+padding:20px 0;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:40px;
+padding:0 15px;
+}
+
+.photo{
+transition:0.4s;
+width:90%;
+max-width:400px;
+}
+
+.photo video{
+width:100%;
+height:auto;
+display:block;
+}
+
+
+
+/* hover animation */
+.photo:hover{
+transform:scale(1.05) rotate(0deg);
+z-index:10;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h1>📸 Beautiful Memories</h1>
+
+<div class="gallery">
+<div class="photo"><video src="video.mp4" controls muted loop playsinline></video></div>
+
+</div>
+
+<br><br>
+<button onclick="openNext()">Final Surprise</button>
+</div>
+
+<script>
+function openNext(){
+window.location.href="final.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+
+
+body{
+margin:0;
+padding:0;
+font-family:'Segoe UI',sans-serif;
+background: linear-gradient(135deg,#2b0000,#5c0000,#800000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow-y:auto;
+}
+
+.card{
+
+background: linear-gradient(135deg,#7b0000,#b30000);
+
+padding:40px;
+
+border-radius:20px;
+
+border:2px solid rgba(255,215,0,0.6);
+
+box-shadow:
+0 0 25px rgba(255,0,0,0.6),
+0 0 10px rgba(255,215,0,0.6);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* Golden corner decoration */
+
+.card::before,
+.card::after{
+
+content:"";
+
+position:absolute;
+
+width:80px;
+height:80px;
+
+border:3px solid gold;
+
+}
+
+/* top left corner */
+
+.card::before{
+
+top:-3px;
+left:-3px;
+
+border-right:none;
+border-bottom:none;
+
+border-radius:20px 0 0 0;
+
+}
+
+/* bottom right corner */
+
+.card::after{
+
+bottom:-3px;
+right:-3px;
+
+border-left:none;
+border-top:none;
+
+border-radius:0 0 20px 0;
+
+}
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+font-family:"Brush Script MT",cursive;
+}
+
+p{
+font-size:17px;
+margin:14px 0;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#990000;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,0,0.6);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:fixed;
+bottom:-10px;
+color:#ff4d6d;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+
+.index-card{
+background-image: url("her.jpeg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+position: relative;
+}
+
+.index-card::before{
+content: "";
+position: absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background: rgba(0,0,0,0.45);
+border-radius:20px;
+}
+
+.index-card *{
+position: relative;
+z-index:1;
+}
+

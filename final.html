@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#2b0000,#5c0000,#800000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow-y:auto;
+}
+
+/* Start screen */
+
+#startScreen{
+text-align:center;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#990000;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,0,0.6);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px rgba(255,0,0,0.9);
+}
+
+/* Card */
+
+.card{
+display:none;
+background: rgba(70,0,0,0.65);
+padding:45px;
+border-radius:20px;
+width:75%;
+max-width:750px;
+text-align:center;
+line-height:1.8;
+backdrop-filter: blur(8px);
+border:1px solid #ff9999;
+box-shadow:0 0 40px rgba(150,0,0,0.9);
+}
+
+/* Heading */
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+font-family: "Brush Script MT", cursive;
+letter-spacing:1px;
+}
+
+/* Text */
+
+p{
+font-size:17px;
+margin:14px 0;
+}
+
+/* Floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+color:#ff4d6d;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- First screen -->
+
+<div id="startScreen">
+<h2>Tap for your surprise Ustaad jee🎁</h2>
+<br>
+<!-- <button onclick="showMessage()">Open</button> -->
+</div>
+
+
+<!-- Message card -->
+
+<a href="rule.html">
+    <button>Open</button>
+</a>
+
+
+<script>
+
+function showMessage(){
+
+document.getElementById("startScreen").style.display="none";
+document.getElementById("card").style.display="block";
+
+startHearts();
+
+}
+
+function startHearts(){
+
+setInterval(()=>{
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>

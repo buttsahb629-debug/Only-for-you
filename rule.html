@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Little Rule</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#2b0000,#5c0000,#800000);
+overflow:hidden;
+color:white;
+}
+
+/* Main Box */
+
+.container{
+text-align:center;
+background: rgba(70,0,0,0.55);
+padding:50px 35px;
+border-radius:25px;
+width:85%;
+max-width:700px;
+backdrop-filter: blur(8px);
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 0 35px rgba(255,0,0,0.5);
+animation:fadeIn 1.2s ease;
+}
+
+/* Heading */
+
+h1{
+font-size:40px;
+margin-bottom:25px;
+font-family:"Brush Script MT", cursive;
+color:#ffd6d6;
+}
+
+/* Message */
+
+p{
+font-size:22px;
+line-height:1.8;
+color:#fff5f5;
+}
+
+/* Button */
+
+button{
+margin-top:35px;
+padding:14px 35px;
+font-size:18px;
+border:none;
+border-radius:35px;
+background:#b30000;
+color:white;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 20px rgba(255,0,0,0.6);
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px rgba(255,0,0,0.9);
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+color:#ff4d6d;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Before You Continue ✨</h1>
+
+<p>
+A little rule before reading the last message: <br><br>
+It's for your eyes only — keep it just between us. ✨🤌🏻
+</p>
+
+<a href="verification.html">
+<button>Continue ❤️</button>
+</a>
+
+</div>
+
+<script>
+
+/* Floating hearts */
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},300);
+
+</script>
+
+</body>
+</html>

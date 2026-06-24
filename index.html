@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Secret Surprise</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(135deg,#5b0000,#a10000);
+font-family:sans-serif;
+color:white;
+}
+
+.box{
+
+background: rgba(0,0,0,0.4);
+padding:40px;
+border-radius:15px;
+text-align:center;
+
+box-shadow:0 0 30px rgba(255,0,0,0.6);
+
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input{
+
+padding:12px;
+width:220px;
+border:none;
+border-radius:8px;
+outline:none;
+font-size:16px;
+
+}
+
+button{
+
+margin-top:15px;
+padding:10px 25px;
+border:none;
+border-radius:25px;
+
+background:#ff4d4d;
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:#ff0000;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🔒 Enter Secret Code</h2>
+
+<input type="password" id="pass" placeholder="Enter code">
+
+<br>
+
+<button onclick="check()">Open Surprise</button>
+
+</div>
+
+
+<script>
+
+function check(){
+
+var password=document.getElementById("pass").value;
+
+if(password=="1807"){
+window.location.href="home.html";
+}
+
+else{
+alert("Wrong code");
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
